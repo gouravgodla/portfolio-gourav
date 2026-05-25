@@ -1,0 +1,83 @@
+/* index.css */
+
+/* Hide default cursor on interactive items to allow custom cursor dot/outline */
+body, a, button, [role="button"], input, select, textarea {
+  cursor: none;
+}
+
+/* Custom reactive cursor trailer styles */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: rgb(var(--color-primary));
+  border-radius: 50%;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 9999;
+}
+
+.cursor-outline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgb(var(--color-primary) / 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s, opacity 0.3s;
+  z-index: 9999;
+}
+
+/* Cursor trailer interactions */
+.cursor-outline.grow {
+  width: 60px;
+  height: 60px;
+  border-color: rgb(var(--color-text-accent) / 0.7);
+  background-color: rgb(var(--color-text-accent) / 0.1);
+}
+
+.cursor-outline.grow + .cursor-dot {
+  opacity: 0;
+}
+
+.cursor-outline.click {
+  animation: cursorClick 0.4s ease-out forwards;
+  border-color: rgb(var(--color-text-accent) / 0.8);
+}
+
+@keyframes cursorClick {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+    border-width: 2px;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+/* Custom modern scrollbar design adapting dynamically to loaded themes */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-card-border) / 0.8);
+  border: 2px solid rgb(var(--color-background));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-primary));
+}
